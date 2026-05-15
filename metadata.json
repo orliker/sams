@@ -1,0 +1,8 @@
+{
+  "name": "Sam's Unisex Barber Shop",
+  "description": "Premium landing page for Sam's Unisex Barber Shop, featuring sharp fades, clean cuts, and professional grooming services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
