@@ -21,9 +21,7 @@ import {
   Award,
   Users,
   ShieldCheck,
-  Smartphone,
-  Facebook,
-  ExternalLink
+  Smartphone
 } from 'lucide-react';
 
 // --- DATA ---
@@ -94,17 +92,13 @@ const GALLERY = [
   { title: "Traditional Care", src: "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?q=80&w=800&auto=format&fit=crop" }
 ];
 
-const CUSTOMIZATION_FEATURES = [
-  "Real haircut photos",
-  "Service prices",
-  "Opening hours",
-  "Google Maps location",
-  "Setmore booking integration",
-  "Real client reviews",
-  "Special offers",
-  "WhatsApp/contact button",
-  "Instagram feed",
-  "Barber/team profile"
+const TRUST_POINTS = [
+  "Online booking through Setmore",
+  "Clear service menu before arrival",
+  "Fresh fade and beard work focus",
+  "Mobile-first booking experience",
+  "Instagram portfolio touchpoint",
+  "Consistent grooming for regular clients"
 ];
 
 const BOOKING_URL = "https://samsunisexsalon.setmore.com/";
@@ -499,13 +493,13 @@ export default function App() {
                   <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </a>
                 <div className="flex gap-4">
-                  <a href="#" className="p-4 bg-neutral-800 rounded-2xl border border-white/10 hover:bg-neutral-700 transition-all">
+                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" aria-label="Book by phone or online" className="p-4 bg-neutral-800 rounded-2xl border border-white/10 hover:bg-neutral-700 transition-all">
                     <Phone className="w-5 h-5 text-neutral-400" />
                   </a>
-                  <a href="https://www.instagram.com/sams_unisex" className="p-4 bg-neutral-800 rounded-2xl border border-white/10 hover:bg-neutral-700 transition-all">
+                  <a href="https://www.instagram.com/sams_unisex" target="_blank" rel="noopener noreferrer" aria-label="Open Sam's Unisex Instagram" className="p-4 bg-neutral-800 rounded-2xl border border-white/10 hover:bg-neutral-700 transition-all">
                     <Instagram className="w-5 h-5 text-neutral-400" />
                   </a>
-                  <a href="#" className="p-4 bg-neutral-800 rounded-2xl border border-white/10 hover:bg-neutral-700 transition-all">
+                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" aria-label="Confirm location through booking" className="p-4 bg-neutral-800 rounded-2xl border border-white/10 hover:bg-neutral-700 transition-all">
                     <MapPin className="w-5 h-5 text-neutral-400" />
                   </a>
                 </div>
@@ -515,24 +509,24 @@ export default function App() {
         </div>
       </section>
 
-      {/* CUSTOMIZATION PREVIEW GUIDE (FOR CLIENT) */}
+      {/* TRUST SYSTEM */}
       <section className="py-20 md:py-32 bg-[#050505] border-y border-white/5">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5">
-              <span className="text-[10px] uppercase tracking-[0.4em] font-bold text-accent-red mb-4 block">Flexibility</span>
+              <span className="text-[10px] uppercase tracking-[0.4em] font-bold text-accent-red mb-4 block">Client flow</span>
               <h2 className="font-display text-3xl md:text-4xl font-bold uppercase tracking-tighter mb-6">
-                100% Customizable
+                Built For Regulars
               </h2>
               <p className="text-neutral-500 leading-relaxed mb-8">
-                Every element of this landing page can be adjusted to fit your real business identity, from photos to booking logic.
+                From the first tap to the final clean finish, the page now pushes visitors toward one clear action: book the chair and arrive confident.
               </p>
               <div className="flex items-center gap-4">
                 <div className="p-4 bg-white/5 rounded-2xl border border-white/5">
                   <Smartphone className="w-6 h-6 text-neutral-400" />
                 </div>
                 <div className="p-4 bg-white/5 rounded-2xl border border-white/5">
-                  <ExternalLink className="w-6 h-6 text-neutral-400" />
+                  <Calendar className="w-6 h-6 text-neutral-400" />
                 </div>
                 <div className="p-4 bg-white/5 rounded-2xl border border-white/5">
                   <Instagram className="w-6 h-6 text-neutral-400" />
@@ -541,7 +535,7 @@ export default function App() {
             </div>
             <div className="lg:col-span-7">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {CUSTOMIZATION_FEATURES.map((feature, i) => (
+                {TRUST_POINTS.map((feature, i) => (
                   <div key={i} className="flex items-center gap-3 p-4 bg-neutral-900/40 rounded-xl border border-white/5 text-[10px] uppercase tracking-widest font-bold text-neutral-400">
                     <CheckCircle2 className="w-4 h-4 text-accent-blue" />
                     {feature}
@@ -563,8 +557,8 @@ export default function App() {
                 Sharp fades, clean cuts, trusted experience. A local grooming establishment dedicated to consistency and master-level results.
               </p>
               <div className="flex gap-4">
-                <a href="#" className="text-white/40 hover:text-white transition-colors"><Instagram className="w-5 h-5" /></a>
-                <a href="#" className="text-white/40 hover:text-white transition-colors"><Facebook className="w-5 h-5" /></a>
+                <a href="https://www.instagram.com/sams_unisex" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram" className="text-white/40 hover:text-white transition-colors"><Instagram className="w-5 h-5" /></a>
+                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" aria-label="Open booking page" className="text-white/40 hover:text-white transition-colors"><Calendar className="w-5 h-5" /></a>
               </div>
             </div>
             
@@ -583,7 +577,7 @@ export default function App() {
               <ul className="space-y-4 text-sm">
                 <li className="flex gap-3 items-start">
                   <MapPin className="w-4 h-4 text-neutral-600 shrink-0" />
-                  <span className="text-neutral-400">Local Address Placeholder, Town, ZIP</span>
+                  <span className="text-neutral-400">Book online to confirm the latest address and availability.</span>
                 </li>
                 <li className="flex gap-3 items-start">
                   <Clock className="w-4 h-4 text-neutral-600 shrink-0" />
@@ -617,8 +611,8 @@ export default function App() {
               © 2026 Sam's Unisex Salon. All rights reserved.
             </span>
             <div className="flex gap-8 text-[10px] uppercase tracking-widest text-neutral-600 font-bold">
-              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Online booking</a>
+              <a href="https://www.instagram.com/sams_unisex" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Instagram</a>
             </div>
           </div>
         </div>
